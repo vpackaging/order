@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>สั่งพิมพ์งานดิจิทัล V-PACK</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%233aa0ff'/%3E%3Cstop offset='1' stop-color='%23007aff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23a)'/%3E%3Cpath d='M10 13V8h12v5M8 13h16v8H8zM11 18h10v6H11z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>สั่งพิมพ์งานดิจิทัล | V-pack</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234DA535'/%3E%3Cstop offset='1' stop-color='%232F7A25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23a)'/%3E%3Cpath d='M10 13V8h12v5M8 13h16v8H8zM11 18h10v6H11z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 /* VOICE: เหมือนแอป iPhone — สะอาด นุ่มนวล คุ้นมือ
    IDEA: หน้าตั้งค่า (Settings) ของ iOS: รายการเป็นกลุ่มขอบมน ติ๊กฟ้า สวิตช์ แถบกระจกฝ้า
@@ -52,12 +53,12 @@ html{scroll-padding-top:100px}
 @media(max-width:640px){.lt h1{font-size:28px}.appic{width:46px;height:46px;border-radius:11px}.appic svg{width:24px;height:24px}}
 </style>
 <div class="navb" id="navb">
-  <div class="nb1"><a class="bk" href="https://www.vpackaging.net/" aria-label="กลับหน้าเว็บไซต์ V-pack"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg><img src="https://www.vpackaging.net/img/logo.png" alt="V-pack"><span>เว็บไซต์</span></a><span class="st1">สั่งพิมพ์งานดิจิทัล</span><button class="tb" id="reset" type="button">ล้างข้อมูล</button></div>
+  <div class="nb1"><a class="lg" href="https://www.vpackaging.net/" aria-label="หน้าแรก V-pack"><img src="https://www.vpackaging.net/img/logo.png" alt="V-pack วี แพค" width="78" height="40"></a><span class="st1">สั่งพิมพ์งานดิจิทัล</span><a class="back" href="https://www.vpackaging.net/"><svg width="9" height="15" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg><span>กลับหน้าเว็บไซต์</span></a><button class="tb" id="reset" type="button">ล้างข้อมูล</button></div>
   <nav class="steps-nav" id="nav" aria-label="ขั้นตอน"></nav>
 </div>
 <header class="lt" id="lt">
   <div class="appic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></div>
-  <div><h1>สั่งพิมพ์งานดิจิทัล</h1><p>V-PACK · เลือกสเปกทีละขั้น แล้วคัดลอกสรุปส่งทาง LINE</p></div>
+  <div><h1>สั่งพิมพ์งานดิจิทัล</h1><p>เลือกสเปกทีละขั้น แล้วกดคัดลอกสรุปส่งให้แอดมินทาง LINE</p></div>
 </header>
 
 <style>
@@ -330,6 +331,70 @@ button.row{transition:background .15s,border-color .15s,transform .12s}
 <div class="bar"><div class="pgw" id="pgw2"><span id="pgT">กรอกแล้ว 0 จาก 8 ขั้น</span><i><b id="pgB" style="width:0"></b></i></div><button type="button" id="open">ดูสรุป</button></div>
 <div class="toast" id="toast" role="status"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><span id="toastT"></span></div>
 
+
+<style>
+/* ===== ธีมเว็บ V-pack (เขียว-แดง Prompt + Noto Sans Thai, แถบ CMYK) ===== */
+:root:root{color-scheme:light;--bg:#F4F6F3;--card:#fff;--tile:#fff;--tileB:#E2E7DF;--ink:#17211D;--mute:#5E6A64;--sep:#E6E9E4;--fill:#2F7A2512;--blue:#2F7A25;--green:#4DA535;--red:#D92332;--orange:#F2B01E;--bar:#ffffffe6;
+ --v-green:#2F7A25;--v-green-2:#4DA535;--v-green-l:#E8F6E1;--v-green-m:#CBEBBF;--v-red:#D92332;--v-red-d:#B01826;--cmyk:linear-gradient(90deg,#1E9FD4 0 25%,#D81B7A 25% 50%,#F2B01E 50% 75%,#25292C 75%)}
+body{font-family:'Noto Sans Thai',Tahoma,sans-serif;background:var(--bg)}
+h1,h2,h3,.st1,.steps-nav a,.cp,.bar button{font-family:'Prompt','Noto Sans Thai',sans-serif}
+:focus-visible{outline:3px solid #1E9FD4}
+/* header เหมือนเว็บ */
+.navb{background:#ffffffeb;border-bottom:1px solid var(--sep)}
+.navb::after{content:"";display:block;height:4px;background:var(--cmyk)}
+.nb1{height:64px;gap:10px}
+.lg img{height:40px;width:auto;display:block}
+.nb1 .st1{font-weight:600;color:var(--v-green)}
+.back{margin-left:auto;display:flex;align-items:center;gap:7px;padding:7px 16px;border:2px solid var(--v-green);border-radius:999px;color:var(--v-green);text-decoration:none;font-weight:600;font-size:14.5px;transition:background .2s}
+.back:hover{background:var(--v-green-l)}
+.tb{margin-left:0;color:var(--mute);font-size:14px}
+.steps-nav{padding-top:8px;padding-bottom:10px}
+.steps-nav a{background:#fff;border:1px solid var(--sep);font-weight:500}
+.steps-nav a b{background:var(--bg)}
+.steps-nav a.cur{background:var(--v-green);border-color:var(--v-green)}
+@media(max-width:640px){.back{padding:6px 12px;font-size:13.5px}.nb1 .st1{display:none}.lg img{height:34px}}
+/* หัวเรื่อง */
+.lt{padding-top:22px;padding-bottom:10px}
+.appic{background:linear-gradient(135deg,#4DA535,#2F7A25);box-shadow:0 8px 20px #2F7A2540;border-radius:16px}
+.lt h1{font-size:clamp(30px,4vw,42px);color:var(--v-green);background:linear-gradient(100deg,#124A15 0%,#2F7A25 45%,#4DA535 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.2em 0 .06em;margin-top:-.2em;letter-spacing:-.02em}
+.lt p{font-size:15px}
+/* การ์ดขั้นตอน */
+.st{border:1px solid var(--sep);border-radius:20px;box-shadow:0 1px 2px rgba(20,40,30,.05),0 10px 30px rgba(20,40,30,.06)}
+#s1,#s2,#s3,#s4,#s5,#s6,#s7,#s8{--c:#2F7A25}
+.hi{border-radius:12px;background:var(--v-green-l);color:var(--v-green)}
+.st.ok .hi{background:var(--v-green);color:#fff}
+.sh2 h2{font-weight:600;color:var(--ink)}
+.cap{font-weight:500;color:var(--ink)}
+.cap .r{color:var(--mute);font-weight:400}
+/* ตัวเลือก */
+.gp .row{background:#fff;border:1.5px solid var(--tileB);box-shadow:none}
+.gp .row .ri:not(.sw):not(.dot){background:var(--v-green-l)!important;color:var(--v-green)}
+.gp .row.on{border-color:var(--v-green);background:var(--v-green-l);box-shadow:0 0 0 3px #4DA53526}
+.gp .row.on .ri:not(.sw):not(.dot){background:var(--v-green)!important;color:#fff}
+@media(hover:hover){.gp button.row:hover{border-color:var(--v-green-m);background:#F7FBF5}}
+.rc{border-color:#C3CCC0}
+.gl{background:#fff;border:1.5px solid var(--tileB)}
+.seg{background:#EEF2EC;border-radius:999px;padding:3px}
+.seg button{border-radius:999px}
+.seg button.on{background:var(--v-green);color:#fff;box-shadow:0 4px 10px #2F7A2533}
+.chips button{background:#fff;border-radius:999px}
+.chips button.on{background:var(--v-green);border-color:var(--v-green)}
+.row.in input::placeholder,.row.in textarea::placeholder{color:#AEB8AB}
+/* สรุป */
+.sum{border:1px solid var(--sep);border-radius:20px}
+.shd h3{color:var(--v-green)}
+.pgw.all i b{background:var(--v-green-2)}
+.ready{background:var(--v-green-l)}
+.ready .ck{background:var(--v-green)}
+.cp,.bar button{border-radius:999px;background:linear-gradient(135deg,var(--v-red),var(--v-red-d));box-shadow:0 8px 20px rgba(217,35,50,.28);font-weight:600}
+.cp:hover{background:linear-gradient(135deg,#E8303F,var(--v-red))}
+.toast i{background:var(--v-green)}
+/* ท้ายหน้า */
+.foot{max-width:1200px;margin:8px auto 28px;padding:18px max(3vw,16px) 0;border-top:1px solid var(--sep);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.foot b{color:var(--ink);font-weight:600}
+.foot a{color:var(--v-green);text-decoration:none;font-weight:500}
+</style>
+<footer class="foot"><b>บริษัท วี แพค การพิมพ์และบรรจุภัณฑ์ จำกัด</b><span>โทร <a href="tel:026416835">02-641-6835</a>, <a href="tel:026416836">02-641-6836</a></span><span>LINE <a href="https://line.me/R/ti/p/@vpackprinting" target="_blank" rel="noopener">@vpackprinting</a></span><a href="https://www.vpackaging.net/" style="margin-left:auto">‹ กลับหน้าเว็บไซต์</a></footer>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -586,7 +651,7 @@ function text(){
   const d=done();if(d.includes(false))L.push('\n(ยังกรอกไม่ครบ: '+d.map((ok,i)=>ok?'':STEPS[i]).filter(Boolean).join(', ')+')');
   return L.join('\n');
 }
-function burst(){const c=$('#cf');if(!c)return;const cols=['#007aff','#34c759','#ff9500','#ff2d55','#af52de'];
+function burst(){const c=$('#cf');if(!c)return;const cols=['#1E9FD4','#D81B7A','#F2B01E','#2F7A25','#D92332'];
   c.innerHTML=Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2,r=60+Math.random()*50;return `<i style="background:${cols[i%5]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r*.7}px"></i>`}).join('');
   setTimeout(()=>c.innerHTML='',1000)}
 let tt;
