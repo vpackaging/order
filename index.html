@@ -322,9 +322,11 @@ button.row{transition:background .15s,border-color .15s,transform .12s}
     <div class="pgw" id="pgw1"><span id="pgS">0/8 ขั้น</span><i><b id="pgSB" style="width:0"></b></i></div></div>
   <div class="sb" id="sumBody"></div>
   <div class="sf">
-    <div class="ready" id="ready" hidden><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span><b>ครบทุกขั้นแล้ว</b><br>กดคัดลอกแล้วส่งในแชต LINE ได้เลย</span><div class="cf" id="cf"></div></div>
+    <div class="ready" id="ready" hidden><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span><b>ครบทุกขั้นแล้ว</b><br>กด "ส่งสรุปทาง LINE" ได้เลย</span><div class="cf" id="cf"></div></div>
     <div id="miss"></div>
-    <button class="cp" id="copy" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>คัดลอกสรุป ส่งทาง LINE</button>
+    <a class="cp" id="sendLine" href="https://line.me/R/ti/p/@vpackprinting" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8zM8.6 13.4H6.6a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 1 0v3.4h1.5a.5.5 0 0 1 0 1zm2-.5a.5.5 0 0 1-1 0V9a.5.5 0 0 1 1 0zm4.8 0a.5.5 0 0 1-.9.3l-2-2.7v2.4a.5.5 0 0 1-1 0V9a.5.5 0 0 1 .9-.3l2 2.7V9a.5.5 0 0 1 1 0zm3.2-2.5a.5.5 0 0 1 0 1h-1.5v1h1.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5V9c0-.3.2-.5.5-.5h2a.5.5 0 0 1 0 1h-1.5v1z"/></svg>ส่งสรุปทาง LINE</a>
+    <button class="cp2" id="copy" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>คัดลอกสรุป แล้ววางส่งเอง</button>
+    <div class="sfn">กด "ส่งสรุปทาง LINE" แอป LINE จะเปิดแชต @vpackprinting พร้อมข้อความสรุปให้ กดส่งได้เลย<br>ถ้าเครื่องนี้ไม่มี LINE ให้กดคัดลอก แล้วไปวางในแชต</div>
   </div>
 </aside>
 </main>
@@ -408,6 +410,12 @@ h1,h2,h3,.st1,.steps-nav a,.cp,.bar button{font-family:'Prompt','Noto Sans Thai'
 .yy{width:20px;height:20px;border-radius:50%;flex:none;background:linear-gradient(90deg,#111 50%,#fff 50%);box-shadow:0 0 0 1.5px #111;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .seg button[data-v=bw].on{background:#111;color:#fff;box-shadow:0 6px 14px #0003}
 .seg button[data-v=bw].on .yy{transform:rotate(180deg);box-shadow:0 0 0 2px #fff}
+
+/* ปุ่มส่ง LINE + คัดลอก */
+a.cp{text-decoration:none}
+.cp2{width:100%;margin-top:8px;min-height:44px;border-radius:999px;border:2px solid var(--v-green);background:#fff;color:var(--v-green);font:600 15px 'Prompt','Noto Sans Thai',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s}
+.cp2:hover{background:var(--v-green-l)}.cp2:active{transform:scale(.98)}
+.sfn{font-size:12px;color:var(--mute);line-height:1.5;margin-top:9px;text-align:center}
 /* ท้ายหน้า */
 .foot{max-width:1200px;margin:8px auto 28px;padding:18px max(3vw,16px) 0;border-top:1px solid var(--sep);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .foot b{color:var(--ink);font-weight:600}
@@ -677,6 +685,8 @@ function burst(){const c=$('#cf');if(!c)return;const cols=['#1E9FD4','#D81B7A','
   setTimeout(()=>c.innerHTML='',1000)}
 let tt;
 function toast(m){$('#toastT').textContent=m;const t=$('#toast');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+const lineURL=()=>'https://line.me/R/oaMessage/%40vpackprinting/?'+encodeURIComponent(text());
+$('#sendLine').addEventListener('click',e=>{e.currentTarget.href=lineURL();toast('กำลังเปิด LINE… กดส่งในแชตได้เลย')});
 $('#copy').addEventListener('click',async()=>{
   const t=text();
   try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว วางในแชต LINE ได้เลย')}
