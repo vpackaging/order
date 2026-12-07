@@ -239,10 +239,11 @@ button.row{transition:background .15s,border-color .15s,transform .12s}
     <div><div class="cap">สถานะไฟล์<span class="r">ร้านไม่รับออกแบบใหม่</span></div><div class="gp one" data-g="file"></div>
       <div class="ft">ส่งไฟล์มาทางแชต LINE พร้อมข้อความสรุปได้เลย ไฟล์ใหญ่ส่งเป็นลิงก์ Google Drive</div></div>
     <div><div class="cap">ตรวจงานก่อนพิมพ์</div><div class="gp one" data-g="proof"></div>
-      <div class="ft" id="hintProof" hidden>ปรู๊ฟพิมพ์จริงมีค่าใช้จ่าย หากสั่งพิมพ์งานจริง ทางร้านจะนำค่าปรู๊ฟ (ยอดก่อน VAT) มาเป็นส่วนลดให้</div></div>
+      <div class="warn" id="hintProof" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M11 7h2v6h-2zm0 8h2v2h-2z" fill="var(--card)"/></svg><span>ปรู๊ฟพิมพ์จริงมีค่าใช้จ่าย หากสั่งพิมพ์งานจริง ทางร้านจะนำค่าปรู๊ฟ (ยอดก่อน VAT) มาเป็นส่วนลดให้</span></div></div>
   </div>
   <div class="cols">
-    <div><div class="cap">ความเร่งด่วน</div><div class="seg" data-g="speed" data-m="seg"></div></div>
+    <div><div class="cap">ความเร่งด่วน</div><div class="seg" data-g="speed" data-m="seg"></div>
+      <div class="warn" id="hintRush" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M11 7h2v6h-2zm0 8h2v2h-2z" fill="var(--card)"/></svg><span>งานด่วนอาจมีค่าเร่งงาน และขึ้นกับคิวผลิต กรุณาทักแอดมินเพื่อยืนยันวันส่งก่อน</span></div></div>
     <div><div class="cap">วันที่ต้องการใช้</div><div class="gl"><label class="row in"><span class="rt">วันที่</span><input type="date" data-f="due"></label></div>
       <div class="ft" id="dueTh" hidden></div></div>
   </div>
@@ -389,6 +390,24 @@ h1,h2,h3,.st1,.steps-nav a,.cp,.bar button{font-family:'Prompt','Noto Sans Thai'
 .cp,.bar button{border-radius:999px;background:linear-gradient(135deg,var(--v-red),var(--v-red-d));box-shadow:0 8px 20px rgba(217,35,50,.28);font-weight:600}
 .cp:hover{background:linear-gradient(135deg,#E8303F,var(--v-red))}
 .toast i{background:var(--v-green)}
+
+/* ความเร่งด่วน: ปกติเขียว / ด่วนแดง */
+.seg button[data-k=speed][data-v=rush].on{background:linear-gradient(135deg,#D92332,#B01826);box-shadow:0 4px 12px #D9233240}
+/* สีพิมพ์: CMYK กับ ขาว-ดำ */
+.seg[data-g=color]{padding:4px}
+.seg[data-g=color] button{min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;position:relative;overflow:hidden;isolation:isolate}
+.dots{display:inline-flex;gap:3px;flex:none}
+.dots b{width:10px;height:10px;border-radius:50%;display:block;box-shadow:0 0 0 1.5px #fff}
+.dots b:nth-child(1){background:#1E9FD4}.dots b:nth-child(2){background:#D81B7A}.dots b:nth-child(3){background:#F2B01E}.dots b:nth-child(4){background:#25292C}
+.seg button[data-v=cmyk].on{color:#fff;background:linear-gradient(100deg,#1E9FD4,#D81B7A,#F2B01E,#25292C,#1E9FD4);background-size:300% 100%;animation:ink 6s linear infinite;box-shadow:0 6px 16px #D81B7A40}
+.seg button[data-v=cmyk].on .lb{text-shadow:0 1px 3px #0008}
+.seg button[data-v=cmyk].just .dots b{animation:hop .5s ease both}
+.dots b:nth-child(2){animation-delay:.07s!important}.dots b:nth-child(3){animation-delay:.14s!important}.dots b:nth-child(4){animation-delay:.21s!important}
+@keyframes ink{to{background-position:300% 0}}
+@keyframes hop{40%{transform:translateY(-7px) scale(1.15)}}
+.yy{width:20px;height:20px;border-radius:50%;flex:none;background:linear-gradient(90deg,#111 50%,#fff 50%);box-shadow:0 0 0 1.5px #111;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.seg button[data-v=bw].on{background:#111;color:#fff;box-shadow:0 6px 14px #0003}
+.seg button[data-v=bw].on .yy{transform:rotate(180deg);box-shadow:0 0 0 2px #fff}
 /* ท้ายหน้า */
 .foot{max-width:1200px;margin:8px auto 28px;padding:18px max(3vw,16px) 0;border-top:1px solid var(--sep);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .foot b{color:var(--ink);font-weight:600}
@@ -483,6 +502,7 @@ const ICO={
  'proof:print':sv('<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'),
  'proof:no':sv('<path d="M5 12l5 5L20 7"/>',2.6)
 };
+const SEGI={'color:cmyk':'<i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></i>','color:bw':'<i class="yy" aria-hidden="true"></i>'};
 const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function icon(k,v){
   if(k==='matG'){if(SW[v])return `<span class="ri sw" style="background:${SW[v]}"></span>`;return `<span class="ri" style="--ic:#8e8e93">${sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/>')}</span>`}
@@ -569,7 +589,8 @@ function update(){
   if(prev&&all&&prev.includes(false)){burst();toast('ครบทุกขั้นแล้ว พร้อมส่ง')}
   prev=d;
   const pd=$('#perDesign');pd.hidden=!(+S.designs>1&&+S.qty>0);pd.textContent=`เฉลี่ยแบบละ ${num(Math.ceil(S.qty/S.designs||0))} ${S.qUnit}`;
-  const dt=$('#dueTh');dt.hidden=!S.due;dt.textContent='วันที่ '+thDate(S.due)+(S.speed==='rush'?' · งานด่วน อาจมีค่าเร่งงาน':'');
+  const dt=$('#dueTh');dt.hidden=!S.due;dt.textContent='วันที่ '+thDate(S.due);
+  $('#hintRush').hidden=S.speed!=='rush';
   $('#hintMax').hidden=!(S.size==='custom'&&tooBig());
   $('#hintPP').hidden=!(S.matG==='ppC'&&S.ink!=='white');
   $('#hintFoil').hidden=!(S.type==='sticker'&&['foilS','foilG'].includes(S.matG));
@@ -587,7 +608,7 @@ function render(){
     const k=el.dataset.g,seg=el.dataset.m==='seg';
     el.innerHTML=O[k]().map(([v,l,sub])=>{
       const on=MULTI[k]?S[k].includes(v):S[k]===v,jj=on&&just===k+':'+v?' just':'';
-      if(seg)return `<button type="button" class="${on?'on':''}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`;
+      if(seg)return `<button type="button" class="${on?'on':''}${on&&just===k+':'+v?' just':''}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${SEGI[k+':'+v]||''}<span class="lb">${esc(l)}</span></button>`;
       const ic=icon(k,v);
       return `<button type="button" class="row opt${ic?' hasic':''}${on?' on':''}${jj}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${ic}<span class="rt">${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</span><span class="rc">${CHK}</span></button>`}).join('');
   });
