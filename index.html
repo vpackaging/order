@@ -33,6 +33,10 @@ html{scroll-padding-top:100px}
 .nb1{max-width:1200px;margin:auto;display:flex;align-items:center;height:44px;padding:0 max(3vw,16px);position:relative}
 .nb1 .st1{position:absolute;left:50%;transform:translateX(-50%);font-weight:600;font-size:16px;opacity:0;transition:opacity .2s;white-space:nowrap}
 .navb.sc .st1{opacity:1}
+.bk{display:flex;align-items:center;gap:6px;color:var(--blue);text-decoration:none;font-size:16px;min-height:44px;margin-left:-6px;padding:0 6px}
+.bk img{height:22px;width:auto;display:block}
+.bk svg{flex:none}
+@media(max-width:400px){.bk span{display:none}}
 .tb{margin-left:auto;border:0;background:none;color:var(--blue);font-size:16px;cursor:pointer;min-height:44px;padding:0 4px}
 .steps-nav{max-width:1200px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:0 max(3vw,16px) 8px;scrollbar-width:none}
 .steps-nav::-webkit-scrollbar{display:none}
@@ -48,7 +52,7 @@ html{scroll-padding-top:100px}
 @media(max-width:640px){.lt h1{font-size:28px}.appic{width:46px;height:46px;border-radius:11px}.appic svg{width:24px;height:24px}}
 </style>
 <div class="navb" id="navb">
-  <div class="nb1"><span class="st1">สั่งพิมพ์งานดิจิทัล</span><button class="tb" id="reset" type="button">ล้างข้อมูล</button></div>
+  <div class="nb1"><a class="bk" href="https://www.vpackaging.net/" aria-label="กลับหน้าเว็บไซต์ V-pack"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg><img src="https://www.vpackaging.net/img/logo.png" alt="V-pack"><span>เว็บไซต์</span></a><span class="st1">สั่งพิมพ์งานดิจิทัล</span><button class="tb" id="reset" type="button">ล้างข้อมูล</button></div>
   <nav class="steps-nav" id="nav" aria-label="ขั้นตอน"></nav>
 </div>
 <header class="lt" id="lt">
